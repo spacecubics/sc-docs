@@ -9,8 +9,9 @@
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
-    "antora": "3.1.x",
     "parse5": "8.1.0",
-    "wrangler": "^4.21.2"
+    "antora": "3.2.2",
+    "wrangler": "^4.21.2",
+    "@spacecubics/antora-mega": "https://github.com/spacecubics/sc-docs-ui/releases/latest/download/sc-docs-mega.tgz"
   }
 }

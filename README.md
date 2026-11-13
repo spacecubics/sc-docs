@@ -109,3 +109,7 @@ npx antora antora-playbook-a1-local.yml --ui-bundle-url ../sc-docs-ui/public/_
 
 After editing the UI sources, run `npx gulp build` in `sc-docs-ui` again
 before rebuilding the documentation.
+
+## Extensions
+
+- [MEGA](https://github.com/spacecubics/sc-docs-ui/blob/main/extensions/mega/README.md): Generates a full HTML document for each component version except `top`.
