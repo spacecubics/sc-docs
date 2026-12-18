@@ -17,6 +17,7 @@ for (const [url, sources] of collectLinks(directory)) {
 			contentType: "application/json",
 		});
 		try {
+			if (!URL.canParse(url)) throw new Error(`Invalid URL: ${url}`);
 			await checkLink(page, url);
 		} catch (error) {
 			throw new Error(

@@ -32,10 +32,11 @@ export function collectLinks(directory) {
 			node.tagName === "a" &&
 			/^(https?:\/\/|\/\/)/i.test(attrs.href ?? "")
 		) {
-			const url = new URL(attrs.href, "https://local.invalid");
+			const url = URL.parse(attrs.href, "https://local.invalid");
 			// Check document availability once; fragment targets are out of scope.
-			url.hash = "";
-			const key = url.href;
+			if (url) url.hash = "";
+			// Keep malformed links so each gets its own failed test.
+			const key = url?.href ?? attrs.href;
 			if (!links.has(key)) links.set(key, new Set());
 			links.get(key).add(source);
 		}
