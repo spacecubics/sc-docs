@@ -13,7 +13,7 @@ const teamsByPath = {
 };
 
 const escapeMarkdown = (text) =>
-	stripVTControlCharacters(String(text)).replace(/[\\`*_{}\[\]<>#|]/g, "\\$&");
+	stripVTControlCharacters(String(text)).replace(/[\\`*_{}\[\]<>#|@]/g, "\\$&");
 
 function summarizeLinks() {
 	let report;
