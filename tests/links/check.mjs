@@ -9,15 +9,22 @@ export async function checkLink(
 	{ settleMs = 5_000, renderTimeout = 25_000 } = {},
 ) {
 	let documentResponse;
+	let failedNavigation;
 	const capture = (response) => {
 		if (
 			response.request().isNavigationRequest() &&
 			response.frame() === page.mainFrame()
 		) {
 			documentResponse = response;
+			failedNavigation = undefined;
 		}
 	};
+	const captureFailure = (request) => {
+		if (request.isNavigationRequest() && request.frame() === page.mainFrame())
+			failedNavigation = request;
+	};
 	page.on("response", capture);
+	page.on("requestfailed", captureFailure);
 	try {
 		let response;
 		try {
@@ -58,6 +65,10 @@ export async function checkLink(
 		// observation window deliberately avoids networkidle (analytics may never stop).
 		await page.waitForTimeout(settleMs);
 		// JavaScript or meta refresh may navigate after the initial response.
+		if (failedNavigation)
+			throw new Error(
+				`Navigation failed: ${failedNavigation.failure()?.errorText} — ${failedNavigation.url()}`,
+			);
 		response = documentResponse ?? response;
 		if (!response.ok())
 			throw new Error(`HTTP ${response.status()}: ${response.url()}`);
@@ -77,5 +88,6 @@ export async function checkLink(
 		if (!body.trim()) throw new Error(`Empty HTML page: ${page.url()}`);
 	} finally {
 		page.off("response", capture);
+		page.off("requestfailed", captureFailure);
 	}
 }
