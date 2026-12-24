@@ -2,3 +2,17 @@ name: top
 title: "SC Docs"
 version: "latest"
 start_page: index.adoc
+
+ext:
+  catalog:
+    layout: cards
+    heading: Products
+    products:
+      scobc-a1:
+        title: SC-OBC Module A1
+        lang-variations: [scobc-a1-ja]
+        image: scobc-a1.jpg
+        description: FPGA-based OBC for CubeSats of 3U and larger.
+      scobc-v1:
+        image: scobc-v1.webp
+        description: AMD Versal AI Edge OBC for satellite and lunar missions.
